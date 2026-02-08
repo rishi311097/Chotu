@@ -7,7 +7,7 @@
     <style>
         body {
             font-family: 'Arial', sans-serif;
-            background-image: url('https://github.com/rishi311097/Chotu/blob/main/panda.png'); /* Replace with your background image URL */
+            background-image: url('https://raw.githubusercontent.com/rishi311097/Chotu/main/panda.png'); /* Corrected background image URL */
             background-size: cover;
             background-position: center;
             display: flex;
@@ -19,6 +19,7 @@
             text-align: center;
             color: #333;
             position: relative;
+            overflow: hidden;
         }
         h1 {
             font-size: 3em;
@@ -67,13 +68,33 @@
             color: #ff6f61;
             font-weight: bold;
             text-align: center;
-            animation: bounce 1s infinite;
+            animation: bounce 2s ease-in-out infinite;
             text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
         }
         @keyframes bounce {
             0% { transform: translateY(0); }
             50% { transform: translateY(-10px); }
             100% { transform: translateY(0); }
+        }
+
+        /* New animation for sparkle effect on the celebration text */
+        @keyframes sparkle {
+            0%, 100% { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), 0 0 10px #ff6f61, 0 0 20px #ff6f61; }
+            50% { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), 0 0 20px #ff6f61, 0 0 40px #ff6f61; }
+        }
+        #celebration {
+            animation: sparkle 1.5s alternate infinite;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 600px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            button {
+                font-size: 1.2em;
+                padding: 12px 20px;
+            }
         }
     </style>
 </head>
